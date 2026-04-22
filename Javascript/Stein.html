@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock</title>
+
+    <script>
+        var on = 0;
+        function touchStein() {
+            //var username = prompt("Wie Lautet dein Name")
+            username = "xx"
+            if (username) {
+                //alert('Username ist ' + username)
+                if (on == 1) {
+                    document.getElementById("steinImg").src = "Happy.png"
+                    on = 0;
+                } else {
+                    document.getElementById("steinImg").src = "Sad.png"
+                    on = 1
+                }
+            }
+        }
+    </script>
+
+</head>
+<body>
+    
+    <div style="margin-top: 100px; text-align:center;" >
+        <img id="steinImg" src="Sad.png" alt="Stein" onclick="touchStein()">
+    </div>
+
+
+</body>
+</html>

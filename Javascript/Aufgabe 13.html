@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="eingabeFeld"></div>
+    <input type="text" id="eingabe" placeholder="Enter a number">
+    <button onClick="add()">Add</button>
+    <div id="liste"></div>
+
+
+    <div id="eingabeFeldBild"></div>
+    <input type="text" id="eingabeBild" placeholder="Enter a number">
+    <button onClick="addBild()">Add</button>
+    <div id="listeBild"></div>
+    <script>
+
+        let werte = [];
+        let bilder = [];
+        function add() {
+            let eingabeFeld = document.getElementById("eingabe");
+            werte.push(eingabeFeld.value);
+            listeAktualisieren();
+            eingabeFeld.value = "";
+        }
+
+        function listeAktualisieren() {
+            document.getElementById("liste").innerHTML = "";
+            for (let i = 0; i < werte.length; i++) {
+                document.getElementById("liste").innerHTML += werte[i] + "<button onClick='entfernen(" + i + ")'>Entfernen</button><br>";
+                console.log(werte[i]);
+            }
+        }
+
+        function entfernen(index) {
+            werte.splice(index, 1);
+            listeAktualisieren();
+        }
+
+        function addBild() {
+            let eingabeFeldBild = document.getElementById("eingabeBild");
+            bilder.push(eingabeFeldBild.value);
+            listeAktualisierenBild();
+            eingabeFeldBild.value = "";
+        }
+
+        function listeAktualisierenBild() {
+            document.getElementById("listeBild").innerHTML = "";
+            for (let i = 0; i < bilder.length; i++) {
+                document.getElementById("listeBild").innerHTML += "<img src='" + bilder[i] + "' alt='Bild " + (i + 1) + "'><button onClick='entfernenBild(" + i + ")'>Entfernen</button><br>";
+                console.log(bilder[i]);
+            }
+        }
+
+        function entfernenBild(index) {
+            bilder.splice(index, 1);
+            listeAktualisierenBild();
+        }
+    </script>
+</body>
+
+</html>

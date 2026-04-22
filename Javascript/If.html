@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Zahlen-Kategorie</title>
+</head>
+<body>
+
+  <h2>Aufgabe 1</h2>
+  <p>Zahl eingeben:</p>
+  <input type="number" id="numberInput1">
+  <button onclick="aufgabe1()">Prüfen</button>
+  <p id="result1"></p>
+
+  <hr>
+
+  <h2>Aufgabe 2</h2>
+  <p>Zahl eingeben:</p>
+  <input type="number" id="numberInput2">
+  <button onclick="aufgabe2()">Prüfen</button>
+  <p id="result2"></p>
+
+  <script>
+    function aufgabe1() {
+      let number = Number(document.getElementById("numberInput1").value);
+      let result = "";
+
+      if (number < 20) {
+        result = "Mini";
+      } else if (number >= 20 && number <= 50) {
+        result = "Medium";
+      } else {
+        result = "Large";
+      }
+
+      document.getElementById("result1").innerText = result;
+    }
+
+    function aufgabe2() {
+      let number = Number(document.getElementById("numberInput2").value);
+      let result = "";
+
+      if (number <= 7) {
+        result = "Mini";
+      } else if (number > 7 && number <= 90) {
+        result = "Medium";
+      } else {
+        result = "Large";
+      }
+
+      document.getElementById("result2").innerText = result;
+    }
+  </script>
+
+</body>
+</html>

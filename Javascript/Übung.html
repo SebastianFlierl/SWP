@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="ausgabe"></div>
+    <script>
+
+        let ausgabe = document.getElementById("ausgabe")
+        ausgabe.innerHTML += "<br> Ausgabe";
+
+        let mstr = "hello World";
+        ausgabe.innerHTML += "<br> Laenge von " + mstr + " = " + mstr.length;
+
+        ausgabe.innerHTML += "<br>Zeichen an Position 0" + mstr + " = " + mstr.charAt(0);
+
+        let suchstring = "l";
+        let gefudenZahl = 0;
+        for (let x = 0; x < mstr.length; x++) {
+            if (mstr.charAt(x) === suchstring) {
+                gefudenZahl++;
+            }
+        }
+        ausgabe.innerHTML += "<br>" + suchstring + " gefunden in " + mstr + " Anzahl = " + gefudenZahl
+
+        ausgabe.innerHTML += "<br>" + mstr.indexOf("ello");
+
+        ausgabe.innerHTML += "<br>" + mstr.concat(" xx yy zz").concat(" xx yy").concat(" aa");
+
+        ausgabe.innerHTML += "<br>" + mstr.replace("ello","ello Kitty ")
+
+        let woerterarray = mstr.split(" ");
+        for (let i = 0; i < woerterarray.length; i++) 
+            ausgabe.innerHTML += "<br>" + woerterarray[i] + " " + woerterarray[i].length;
+        
+        
+        ausgabe.innerHTML += "<br>" + mstr.substring(0, 3)
+        
+    </script>
+</body>
+
+</html>

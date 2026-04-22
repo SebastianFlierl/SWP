@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="de">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Meine Hobbys</title>
+
+    <style>
+        :root {
+            --bg: #0f1724;
+            --card: #111827;
+            --muted: #9ca3af;
+            --accent: #7c3aed;
+            --glass: rgba(255, 255, 255, 0.04);
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+            background: linear-gradient(180deg, var(--bg), #071129 120%);
+            color: #e6eef8;
+            line-height: 1.4;
+            padding: 40px;
+        }
+
+        .wrapper {
+            max-width: 1100px;
+            margin: 0 auto
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+            letter-spacing: -0.5px
+        }
+
+        header p {
+            margin: 0;
+            color: var(--muted)
+        }
+
+        .hobby-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent), var(--card);
+            border-radius: 14px;
+            padding: 14px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(2, 6, 23, 0.6);
+            transition: transform .22s ease, box-shadow .22s ease;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 30px rgba(2, 6, 23, 0.7)
+        }
+
+        .thumb {
+            width: 100%;
+            height: 160px;
+            border-radius: 10px;
+            object-fit: cover;
+            background: var(--glass);
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            margin: 0 0 6px 0;
+            font-size: 18px
+        }
+
+        .card p.desc {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        .tags {
+            margin-top: 10px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .tag {
+            font-size: 12px;
+            padding: 6px 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--muted)
+        }
+
+        /* optional detail row */
+        .meta {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 14px
+        }
+
+        .meta small {
+            color: var(--muted)
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 22px;
+        }
+
+        .hero .bio {
+            flex: 1
+        }
+
+        .avatar {
+            width: 96px;
+            height: 96px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.06)
+        }
+
+        /* responsive tweaks */
+        @media (max-width:480px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px
+            }
+
+            .hero {
+                flex-direction: column;
+                align-items: flex-start
+            }
+
+            .avatar {
+                width: 72px;
+                height: 72px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrapper">
+        <header>
+            <div>
+                <h1>Meine Hobbys</h1>
+                <p>Eine einfache Seite, die deine Hobbys zeigt — Bilder, kurze Beschreibungen und Tags.</p>
+            </div>
+            <p>Erstellt mit ❤️</p>
+        </header>
+
+        <section class="hero">
+            <div class="bio">
+                <h2>Über mich</h2>
+                <p class="desc">Hier kannst du kurz sagen, wer du bist und warum dir deine Hobbys wichtig sind. Zum
+                    Beispiel: "Ich heiße Max und meine Hobbys sind Fotografie, Programmieren und Skateboarden."</p>
+            </div>
+            <img src="Mein avatar.png" alt="Dein Avatar" class="avatar">
+        </section>
+
+        <section>
+            <h2>Hobbys</h2>
+            <div class="hobby-grid">
+
+                <div class="card">
+                    <img class="thumb" src="Nature hobby.jpg" alt="Hobby 1 Bild">
+                    <h3>Fotografie</h3>
+                    <p class="desc">Ich fotografiere Landschaften und urbane Szenen. Ich nutze gerne lange
+                        Belichtungszeiten und experimentiere mit Perspektiven.</p>
+                    <div class="tags">
+                        <span class="tag">Kamera</span>
+                        <span class="tag">Langzeitbelichtung</span>
+                        <span class="tag">Bearbeitung</span>
+                    </div>
+                    <div class="meta">
+                        <small>Seit 2019</small>
+                        <small>📍 Outdoor</small>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img class="thumb" src="Programmieren hobby.jpg" alt="Hobby 2 Bild">
+                    <h3>Programmieren</h3>
+                    <p class="desc">Ich schreibe kleine Spiele und Mods. Ich lerne gern neue Sprachen und arbeite an
+                        eigenen Projekten.</p>
+                    <div class="tags">
+                        <span class="tag">C#</span>
+                        <span class="tag">Unity</span>
+                        <span class="tag">Web</span>
+                    </div>
+                    <div class="meta">
+                        <small>Seit 2022</small>
+                        <small>💻 Zuhause</small>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img class="thumb" src="images/hobby3.jpg" alt="Hobby 3 Bild">
+                    <h3>Skateboarden</h3>
+                    <p class="desc">Ich fahre gerne im Skatepark, übe Tricks und filme Sessions mit Freunden.</p>
+                    <div class="tags">
+                        <span class="tag">Skatepark</span>
+                        <span class="tag">Tricks</span>
+                        <span class="tag">Community</span>
+                    </div>
+                    <div class="meta">
+                        <small>Seit 2016</small>
+                        <small>🏁 Outdoor</small>
+                    </div>
+                </div>

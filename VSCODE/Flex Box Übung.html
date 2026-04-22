@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flex Box Übung</title>
+
+</head>
+<Style>
+    .top-right-box {
+        width: 50px;
+        height: 50px;
+        top: 0;
+        background-color: purple;
+        right: 0;
+        position: fixed;
+    }
+
+
+    .welcome {
+        background-color: cyan;
+        margin-bottom: 50px;
+        margin-left: 20px;
+        margin-top: 20px;
+        width: 400px;
+        height: 300px;
+        position: relative;
+    }
+
+    .welcome h2 {
+        padding-top: 20px;
+        padding-left: 20px;
+    }
+
+    .eins {
+        padding-left: 20px;
+        padding-top: 10px;
+    }
+
+    .small-box {
+        width: 140px;
+        height: 100px;
+        background-color: brown;
+        position: absolute;
+        bottom: 0;
+        right: 0;
+    }
+
+    .item {
+        background-color: green;
+        width: 30px;
+        height: 30px;
+    }
+
+    .gallery {
+        background-color: rgba(218, 218, 33, 0.795);
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        height: 100px;
+
+    }
+</Style>
+
+<body>
+    <div class="top-right-box"></div>
+    <div class="welcome">
+        <div class="small-box"></div>
+        <h2>Willkommen!</h2>
+        <h3 class="eins">Eins</h3>
+        <ul>
+            <li>Zwei</li>
+            <li>Drei</li>
+        </ul>
+    </div>
+
+    <div class="gallery">
+        <div class="item"></div>
+        <div class="item"></div>
+        <div class="item"></div>
+        <div class="item"></div>
+    </div>
+</body>
+
+</html>

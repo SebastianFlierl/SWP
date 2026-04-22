@@ -1,0 +1,15 @@
+                <!-- Zusatz: kopiere dieses Div für weitere Hobbys -->
+                <!--
+        <div class="card">
+          <img class="thumb" src="images/hobby4.jpg" alt="Hobby 4 Bild">
+          <h3>Hobby-Name</h3>
+          <p class="desc">Beschreibung...</p>
+          <div class="tags">
+            <span class="tag">Tag1</span>
+            <span class="tag">Tag2</span>
+          </div>
+          <div class="meta">
+            <small>Seit XXXX</small>
+            <small>Ort</small>
+          </div>
+        </div>

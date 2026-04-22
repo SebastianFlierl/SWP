@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Namens Manager</title>
+</head>
+<body>
+
+<input id="inputName" placeholder="Name eingeben">
+<button onclick="addName()">Hinzufügen</button>
+<button onclick="deleteAll()">Alle löschen</button>
+
+<ul id="liste"></ul>
+
+<script>
+let namen = [];
+
+function formatName(name) {
+  return name
+    .trim()
+    .toLowerCase()
+    .split(" ")
+    .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+}
+
+function addName() {
+  let input = document.getElementById("inputName");
+  let name = input.value;
+
+  if (name === "") return;
+
+  name = formatName(name);
+  namen.push(name);
+
+  input.value = "";
+  anzeigen();
+}
+
+function anzeigen() {
+  let liste = document.getElementById("liste");
+  liste.innerHTML = "";
+
+  namen.forEach((name, index) => {
+    liste.innerHTML += `
+      <li>
+        ${name}
+        <button onclick="deleteName(${index})">X</button>
+        <button onclick="replaceName(${index})">Edit</button>
+      </li>
+    `;
+  });
+}
+
+function deleteName(index) {
+  namen.splice(index, 1);
+  anzeigen();
+}
+
+function deleteAll() {
+  namen = [];
+  anzeigen();
+}
+
+function replaceName(index) {
+  let neu = prompt("Neuer Name:");
+  if (!neu) return;
+
+  namen[index] = formatName(neu);
+  anzeigen();
+}
+</script>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f6f8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 50px;
+}
+
+input {
+  padding: 10px;
+  font-size: 16px;
+  width: 220px;
+  margin-right: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+button {
+  padding: 10px 14px;
+  font-size: 14px;
+  margin: 5px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background-color: #2d89ef;
+  color: white;
+}
+
+button:hover {
+  background-color: #1b5fbf;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+  width: 300px;
+}
+
+li {
+  background: white;
+  padding: 10px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+li button {
+  background-color: #e74c3c;
+  margin-left: 5px;
+}
+
+li button:hover {
+  background-color: #c0392b;
+}
+</style>
+</body>
+</html>
